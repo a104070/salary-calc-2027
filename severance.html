@@ -6,7 +6,7 @@
 <label for="start">입사일</label><input id="start" type="date" value="2025-01-01">
 <label for="end">퇴사일</label><input id="end" type="date" value="2026-01-01">
 <label for="service">재직일수 (직접 입력 가능, 일)</label><input id="service" type="number" value="365">
-<label for="hours">1일 소정근로시간 (시간)</label><input id="hours" type="number" value="8">
+
 <button onclick="calc()">계산하기</button></section>
 <section class="card" id="result" style="display:none"><h2>계산 결과</h2><div id="out"></div></section>
 <section class="card"><h2>계산 방법</h2><p>1일 평균임금 = 최근 3개월 급여 합계 ÷ 3개월 총일수입니다. 퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)입니다. 계속근로기간 1년 이상인 경우에 퇴직금 지급 대상이 됩니다.</p><p class="muted">기준 연도: 2026·2027년 · 근거 법령: 근로자퇴직급여보장법 제8조, 근로기준법 제2조(평균임금)</p></section>

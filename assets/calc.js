@@ -123,7 +123,7 @@ function calcRealHourly(o){
   var nominal=Math.floor(monthly/RATES.hoursPerMonth);
   var wk=+o.weeklyHours||40;
   var holiday=wk>=15?Math.min(8,(wk/40)*8):0;   // 주휴시간 포함 기준으로 정규 월 시간 산정
-  var regular=(wk+holiday)*RATES.weeksPerMonth;
+  var regular=(wk===40)?RATES.hoursPerMonth:Math.round((wk+holiday)*RATES.weeksPerMonth);
   var commute=(+o.commuteMin||0)/60*(+o.workDays||22);
   var prep=(+o.prepMin||0)/60;
   var total=regular+(+o.overtime||0)+commute+prep;

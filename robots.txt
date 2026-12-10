@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://a104070.github.io/salary-calc-2027/sitemap.xml

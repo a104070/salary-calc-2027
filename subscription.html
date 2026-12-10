@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>구독료·고정비 계산기 | 2027 월급·생활 계산소</title><meta name="description" content="구독료와 고정비를 계산합니다. 여러 항목을 추가해 월·연 지출과 해지 시 절감액을 확인합니다."><link rel="canonical" href="https://a104070.github.io/salary-calc-2027/subscription.html"><link rel="stylesheet" href="assets/style.css"></head><body><header class="site"><a class="brand" href="index.html">2027 월급·생활 계산소</a><nav class="main"><a href="index.html">홈</a><a href="salary.html">연봉·월급</a><a href="severance.html">퇴직금</a><a href="weekly.html">주휴수당</a><a href="unemployment.html">실업급여</a><a href="annual-leave.html">연차</a><a href="real-hourly.html">진짜 시급</a><a href="subscription.html">구독료</a><a href="loan.html">대출 이자</a></nav></header><main><h1>구독료·고정비 새는 돈 계산기</h1><p>구독 항목을 추가하고 유지·해지를 체크해 절감액을 확인합니다.</p><div class="ad-slot" data-ad="top"></div>
+<!-- AdSense: <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-0000000000000000" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins> -->
+<section class="card"><label for="sname">항목 이름</label><input id="sname" type="text" value="동영상 구독">
+<label for="samt">금액 (원)</label><input id="samt" type="number" value="13900">
+<label for="scycle">결제주기</label><select id="scycle"><option value="month">월</option><option value="year">연</option></select>
+<label for="scat">카테고리</label><input id="scat" type="text" value="동영상">
+<button onclick="addItem()">항목 추가</button> <button class="secondary" onclick="clearAll()">전체 초기화</button>
+<div id="list"></div></section>
+<section class="card" id="result"><h2>계산 결과</h2><div id="out"></div></section>
+<section class="card"><h2>계산 방법</h2><p>항목별 월 환산액은 월 결제면 그대로, 연 결제면 12로 나눈 값입니다. 연 환산액은 월 결제면 12를 곱한 값입니다. 유지로 체크한 항목만 남긴 경우와 비교해 해지 시 연간 절감액을 계산합니다.</p><p class="muted">기준 연도: 2026·2027년 · 근거 법령: 전자상거래 등에서의 소비자보호에 관한 법률(정기결제 관련 안내)</p></section>
+<section class="card faq"><h2>자주 묻는 질문</h2><details><summary>입력한 항목이 저장되나요?</summary><p>네, 이 계산기만 브라우저 localStorage에 항목을 저장합니다. 초기화 버튼으로 지울 수 있습니다.</p></details><details><summary>연 결제 항목은 어떻게 환산하나요?</summary><p>연 금액을 12로 나눠 월 환산액으로 보여줍니다.</p></details><details><summary>커피 환산은 어떻게 계산하나요?</summary><p>연간 절감액을 커피 한 잔 4,500원으로 나눠 보여주는 생활 환산 예시입니다.</p></details><details><summary>해지 절감액은 무엇인가요?</summary><p>유지로 체크하지 않은 항목들의 연간 합계입니다.</p></details></section><p class="disclaimer">본 계산 결과는 참고용 모의계산이며 실제 급여·세금·법적 산정과 다를 수 있습니다.</p></main><footer><p>© 2027 월급·생활 계산소</p><p><a href="privacy.html">개인정보처리방침</a><a href="about.html">소개</a><a href="contact.html">문의</a></p><p>입력값은 서버로 전송되지 않으며 브라우저 안에서만 계산합니다.</p></footer><script src="assets/withholding.js"></script><script src="assets/calc.js"></script><script src="assets/loan.js"></script><script src="assets/common.js"></script><script>
+var KEY='salary_calc_hub_subscriptions';
+function load(){ try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];} }
+function save(v){ localStorage.setItem(KEY, JSON.stringify(v)); }
+function addItem(){ var items=load(); var n=document.getElementById('sname').value.trim()||'항목'; items.push({name:n,amount:Common.num('samt'),cycle:document.getElementById('scycle').value,category:document.getElementById('scat').value,keep:true}); save(items); render(); }
+function clearAll(){ localStorage.removeItem(KEY); render(); }
+function toggle(i){ var items=load(); items[i].keep=!items[i].keep; save(items); render(); }
+function removeItem(i){ var items=load(); items.splice(i,1); save(items); render(); }
+function render(){ var items=load(); var r=Calc.calcSubscription(items);
+ var h='<table><tr><th>항목</th><th class="num">월 환산</th><th class="num">연 환산</th><th>유지</th><th></th></tr>';
+ r.rows.forEach(function(x,i){ h+='<tr><td>'+x.name+' ('+x.category+')</td><td class="num">'+Common.fmt(x.monthly)+'</td><td class="num">'+Common.fmt(x.yearly)+'</td><td><input type="checkbox" '+(x.keep?'checked':'')+' onchange="toggle('+i+')"></td><td><button class="secondary" onclick="removeItem('+i+')">삭제</button></td></tr>'; });
+ h+='</table><table><tr><th>합계</th><th class="num">금액</th></tr><tr><td>전체 월 합계</td><td class="num">'+Common.fmt(r.monthly)+'</td></tr><tr><td>전체 연 합계</td><td class="num">'+Common.fmt(r.yearly)+'</td></tr><tr><td>하루 평균 지출</td><td class="num">'+Common.fmt(r.daily)+'</td></tr><tr><td>유지 항목 연 합계</td><td class="num">'+Common.fmt(r.keepYearly)+'</td></tr><tr><td>해지 시 연간 절감액</td><td class="num"><b>'+Common.fmt(r.saveYearly)+'</b></td></tr></table>';
+ h+='<p>절감 시뮬레이션: 해지하면 매달 '+Common.fmt(r.saveMonthly)+'원, 1년에 '+Common.fmt(r.saveYearly)+'원을 아낄 수 있습니다. 커피 한 잔 4,500원 기준으로 약 '+Math.floor(r.saveYearly/4500)+'잔에 해당합니다.</p>';
+ document.getElementById('out').innerHTML=h;
+ document.getElementById('list').innerHTML=items.length?'':'<p class="muted">아직 항목이 없습니다. 위에서 항목을 추가하세요.</p>';
+}
+render();
+</script></body></html>

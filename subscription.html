@@ -20,7 +20,7 @@ function render(){ var items=load(); var r=Calc.calcSubscription(items);
  var h='<table><tr><th>항목</th><th class="num">월 환산</th><th class="num">연 환산</th><th>유지</th><th></th></tr>';
  r.rows.forEach(function(x,i){ h+='<tr><td>'+x.name+' ('+x.category+')</td><td class="num">'+Common.fmt(x.monthly)+'</td><td class="num">'+Common.fmt(x.yearly)+'</td><td><input type="checkbox" '+(x.keep?'checked':'')+' onchange="toggle('+i+')"></td><td><button class="secondary" onclick="removeItem('+i+')">삭제</button></td></tr>'; });
  h+='</table><table><tr><th>합계</th><th class="num">금액</th></tr><tr><td>전체 월 합계</td><td class="num">'+Common.fmt(r.monthly)+'</td></tr><tr><td>전체 연 합계</td><td class="num">'+Common.fmt(r.yearly)+'</td></tr><tr><td>하루 평균 지출</td><td class="num">'+Common.fmt(r.daily)+'</td></tr><tr><td>유지 항목 연 합계</td><td class="num">'+Common.fmt(r.keepYearly)+'</td></tr><tr><td>해지 시 연간 절감액</td><td class="num"><b>'+Common.fmt(r.saveYearly)+'</b></td></tr></table>';
- h+='<p>절감 시뮬레이션: 해지하면 매달 '+Common.fmt(r.saveMonthly)+'원, 1년에 '+Common.fmt(r.saveYearly)+'원을 아낄 수 있습니다. 커피 한 잔 4,500원 기준으로 약 '+Math.floor(r.saveYearly/4500)+'잔에 해당합니다.</p>';
+ h+='<p>절감 시뮬레이션: 해지하면 매달 '+Common.fmt(r.saveMonthly)+', 1년에 '+Common.fmt(r.saveYearly)+'을 아낄 수 있습니다. 커피 한 잔 4,500원 기준으로 약 '+Math.floor(r.saveYearly/4500)+'잔에 해당합니다.</p>';
  document.getElementById('out').innerHTML=h;
  document.getElementById('list').innerHTML=items.length?'':'<p class="muted">아직 항목이 없습니다. 위에서 항목을 추가하세요.</p>';
 }

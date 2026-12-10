@@ -29,7 +29,7 @@ function calc(){
  h+='<p>연간 총 실수령액: <b>'+Common.fmt(r.annualNet)+'</b> · 연간 공제 합계: <b>'+Common.fmt(r.annualDeduction)+'</b></p>';
  document.getElementById('detail').innerHTML=h;
  var diff=r27.net-r26.net;
- document.getElementById('compare').innerHTML='<h3>2026년 vs 2027년 비교</h3><table><tr><th>연도</th><th class="num">월 실수령액</th><th class="num">국민연금</th><th class="num">장기요양</th></tr><tr><td>2026년</td><td class="num">'+Common.fmt(r26.net)+'</td><td class="num">'+Common.fmt(r26.pension)+'</td><td class="num">'+Common.fmt(r26.ltc)+'</td></tr><tr><td>2027년</td><td class="num">'+Common.fmt(r27.net)+'</td><td class="num">'+Common.fmt(r27.pension)+'</td><td class="num">'+Common.fmt(r27.ltc)+'</td></tr></table><p>월 차액: <b>'+Common.fmt(diff)+'</b> · 연간 차액: <b>'+Common.fmt(diff*12)+'</b><br>원인: 국민연금 인상분 '+Common.fmt(r27.pension-r26.pension)+', 장기요양 인상분 '+Common.fmt(r27.ltc-r26.ltc)+' (건강보험·고용보험 요율은 동일)</p>';
+ document.getElementById('compare').innerHTML='<h3>2026년 vs 2027년 비교</h3><table><tr><th>연도</th><th class="num">월 실수령액</th><th class="num">국민연금</th><th class="num">장기요양</th></tr><tr><td>2026년</td><td class="num">'+Common.fmt(r26.net)+'</td><td class="num">'+Common.fmt(r26.pension)+'</td><td class="num">'+Common.fmt(r26.ltc)+'</td></tr><tr><td>2027년</td><td class="num">'+Common.fmt(r27.net)+'</td><td class="num">'+Common.fmt(r27.pension)+'</td><td class="num">'+Common.fmt(r27.ltc)+'</td></tr></table><p>2027년 월 실수령액은 2026년보다 <b>'+Common.fmt(Math.abs(diff))+'</b> '+(diff<0?'적습니다':'많습니다')+' (연간 <b>'+Common.fmt(Math.abs(diff)*12)+'</b>).<br>원인: 국민연금 인상분 '+Common.fmt(r27.pension-r26.pension)+', 장기요양 인상분 '+Common.fmt(r27.ltc-r26.ltc)+' (건강보험·고용보험 요율은 동일)</p>';
 }
 calc();
 
